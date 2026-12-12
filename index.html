@@ -36,8 +36,8 @@ async function loadModel(){
     if(!res.ok) throw new Error('labels.json not found');
     modelMeta = await res.json();
 
-    // הגדרת נתיב קבצי ה-WebAssembly של TFLite
-    tflite.setWasmPath('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-tflite@0.0.1-alpha.10/dist/');
+    await tf.ready();
+    tflite.setWasmPath('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-tflite@0.0.1-alpha.8/dist/');
     tfliteModel = await tflite.loadTFLiteModel('./model.tflite');
 
     $('system-note').textContent = 'מודל זיהוי פעיל (' + modelMeta.labels.length + ' פרצופים)';
