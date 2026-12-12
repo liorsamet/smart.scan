@@ -1,5 +1,4 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Smart Scan</title>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&family=Space+Grotesk:wght@700&display=swap');
 *{box-sizing:border-box}body{margin:0;color:#24233f;font-family:Rubik,Arial,sans-serif;background:radial-gradient(ellipse at 90% 35%,#c7f7ef,transparent 55%),radial-gradient(ellipse at 0% 65%,#dad7ff,transparent 65%),#f1f5ff}main{max-width:480px;margin:auto;min-height:100vh;min-height:100svh;padding:32px 20px max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:24px;text-align:center}.logo{font:700 32px 'Space Grotesk',Arial,sans-serif;direction:ltr;letter-spacing:-1.5px}.logo span{color:#8165f5}.star{color:#00a992}.hero{width:100%;max-width:340px;filter:drop-shadow(0 0 18px #8165f544)}h1{font-size:26px;margin:0 0 12px}p{font-size:16px;line-height:1.6;color:#55536f;margin:0}.bottom{width:100%;display:grid;gap:16px}button{font:600 18px Rubik,Arial,sans-serif;min-height:56px;border:0;border-radius:16px;background:linear-gradient(110deg,#00d9bc,#8165f5);color:#17162f;box-shadow:0 8px 25px #8165f54d;cursor:pointer}button:focus-visible{outline:3px solid #24233f;outline-offset:4px}.glass{background:#ffffff99;border:1px solid white;border-radius:24px;padding:16px;box-shadow:0 12px 40px #55536f12}.privacy{font-size:12px}.note{font-size:14px}dialog{width:calc(100% - 40px);max-width:360px;border:1px solid white;border-radius:24px;padding:24px;color:#24233f;background:#f1f5ff;text-align:center}dialog::backdrop{background:#24233f55}dialog button{width:100%;margin-top:20px}button:active{transform:scale(.98)}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -24,54 +23,59 @@ main:not([hidden]){animation:screen-in .32s ease-out both}
 .capture-caption{margin-top:8px}
 @media(max-width:350px){main{padding-inline:16px}#scanner{gap:14px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-button{touch-action:manipulation}#start{position:relative;z-index:2;pointer-events:auto}.hero{pointer-events:none}</style></head><body><main id="welcome"><header class="logo" aria-label="Smart Scan"><svg class="brand-icon" viewBox="0 0 52 52" aria-hidden="true"><defs><linearGradient id="brand-gradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00bda4"/><stop offset="1" stop-color="#8165f5"/></linearGradient></defs><rect x="1" y="1" width="50" height="50" rx="15" fill="#ffffffb0" stroke="white"/><g fill="none" stroke="url(#brand-gradient)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-5q0-3 3-3h5 M32 12h5q3 0 3 3v5 M40 32v5q0 3-3 3h-5 M20 40h-5q-3 0-3-3v-5"/><path d="M26 17q2 7 9 9-7 2-9 9-2-7-9-9 7-2 9-9Z" fill="url(#brand-gradient)" stroke="none"/></g></svg><div class="brand-type"><div>SMART<span>SCAN</span></div></div></header><svg class="hero" viewBox="0 65 340 250" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="neon"><stop stop-color="#00D9BC"/><stop offset="1" stop-color="#8165F5"/></linearGradient><radialGradient id="glow"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient></defs><circle cx="170" cy="195" r="125" fill="url(#glow)"/><g fill="none" stroke="url(#neon)"><ellipse cx="170" cy="195" rx="137" ry="95" opacity=".3"/><ellipse cx="170" cy="195" rx="118" ry="110" opacity=".4" stroke-dasharray="3 8"/><path d="M170 85 Q253 82 263 164 L274 195 254 207 249 238 Q226 276 170 295 Z" fill="#DAD7FF" fill-opacity=".5" stroke-width="2"/><path d="M170 85 L210 101 239 130 263 164 227 160 199 137 170 123 210 101 199 137 186 171 170 159 227 160 211 190 254 207 227 160 274 195 M170 159 L186 171 170 201 211 190 199 137 M170 201 L202 226 254 207 249 238 202 226 219 263 170 295 170 251 202 226 170 201 M170 251 L219 263 249 238 M170 123 L186 171 M211 190 L202 226" stroke-width="1.2"/><path d="M199 164 Q218 152 238 164 Q218 176 199 164 M200 240 Q220 234 238 239" stroke-width="2"/><path d="M10 220 Q85 150 170 220 T330 220 M10 235 Q85 165 170 235 T330 235" opacity=".35"/></g><circle cx="210" cy="101" r="2.8" fill="#8165F5"/><circle cx="239" cy="130" r="2.8" fill="#00D9BC"/><circle cx="227" cy="160" r="2.8" fill="#8165F5"/><circle cx="211" cy="190" r="2.8" fill="#00D9BC"/><circle cx="202" cy="226" r="2.8" fill="#8165F5"/><circle cx="219" cy="263" r="2.8" fill="#00D9BC"/><circle cx="186" cy="171" r="2.8" fill="#8165F5"/><circle cx="254" cy="207" r="2.8" fill="#00D9BC"/><circle cx="170" cy="123" r="2.8" fill="#8165F5"/><circle cx="170" cy="201" r="2.8" fill="#00D9BC"/><circle cx="170" cy="251" r="2.8" fill="#8165F5"/><circle cx="263" cy="164" r="2.8" fill="#00D9BC"/><circle cx="249" cy="238" r="2.8" fill="#8165F5"/></svg><section><h1>סריקה חכמה במבט אחד</h1><p>מצלמים ומקבלים תוצאה משוערת תוך שניות</p></section><section class="bottom"><button type="button" id="start">התחל סריקה</button><div class="glass"><p class="note">למשתתפים שהסכימו מראש בלבד</p><p class="privacy">עיבוד מקומי • ללא שמירת תמונות</p></div></section></main><main id="scanner" hidden><header class="logo" aria-label="Smart Scan"><svg class="brand-icon" viewBox="0 0 52 52" aria-hidden="true"><defs><linearGradient id="scan-brand-gradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00bda4"/><stop offset="1" stop-color="#8165f5"/></linearGradient></defs><rect x="1" y="1" width="50" height="50" rx="15" fill="#ffffffb0" stroke="white"/><g fill="none" stroke="url(#scan-brand-gradient)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-5q0-3 3-3h5 M32 12h5q3 0 3 3v5 M40 32v5q0 3-3 3h-5 M20 40h-5q-3 0-3-3v-5"/><path d="M26 17q2 7 9 9-7 2-9 9-2-7-9-9 7-2 9-9Z" fill="url(#scan-brand-gradient)" stroke="none"/></g></svg><div class="brand-type"><div>SMART<span>SCAN</span></div></div></header><div class="scan-status" role="status" id="status">נדרשת גישה למצלמה</div><section class="viewfinder"><video id="camera" autoplay muted playsinline></video><img id="photo" hidden alt="התמונה שנבחרה"><div id="placeholder"><p>תצוגת מצלמה</p><button id="permission">אפשר גישה למצלמה</button></div><div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div></section><button id="remove-photo" hidden>✕ הסר תמונה</button><p id="system-note" role="status">טוען מודל זיהוי…</p><p id="hint">מקמו את התמונה במסגרת</p><section class="controls"><button class="small" id="flip" aria-label="החלף מצלמה">↻<small>החלפה</small></button><button id="capture" aria-label="צילום" disabled><span></span></button><button class="small" id="gallery" aria-label="בחר תמונה">▧<small>גלריה</small></button><input id="file" type="file" accept="image/*" hidden></section><p class="capture-caption">התחל סריקה</p><label id="test-toggle"><input type="checkbox" id="test-mode"> מצב בדיקה</label><button class="back" id="back">חזרה למסך הפתיחה</button><p class="privacy">תצוגה מקומית • ללא שמירת תמונות</p></main><dialog id="result" aria-labelledby="result-title"><span class="demo-label">זיהוי AI מקומי</span><h2 id="result-title">תוצאות הסריקה</h2><div class="result-ring"><svg viewBox="0 0 160 160" aria-hidden="true"><defs><linearGradient id="result-gradient"><stop stop-color="#00D9BC"/><stop offset="1" stop-color="#8165F5"/></linearGradient></defs><circle cx="80" cy="80" r="68" fill="none" stroke="#DAD7FF" stroke-width="10"/><circle id="meter" cx="80" cy="80" r="68" fill="none" stroke="url(#result-gradient)" stroke-width="10" stroke-linecap="round" stroke-dasharray="427.26" stroke-dashoffset="427.26"/></svg><strong id="percent">0%</strong></div><p>רמת התאמה</p><h2 id="demo-name">—</h2><p id="low" class="result-warning" hidden>רמת התאמה נמוכה — פחות מ־50%. נסו לקרב את הפנים למרכז המסגרת.</p><p class="privacy">הניתוח מתבצע במכשיר שלך באמצעות המודל המאומן.</p><section id="test-panel" hidden><strong>התפלגות הסתברויות מלאה</strong><div id="test-values"></div></section><button id="again">סריקה נוספת</button><button class="back" id="close-result">חזרה לתמונה</button></dialog><script>
+button{touch-action:manipulation}#start{position:relative;z-index:2;pointer-events:auto}.hero{pointer-events:none}</style></head><body><main id="welcome"><header class="logo" aria-label="Smart Scan"><svg class="brand-icon" viewBox="0 0 52 52" aria-hidden="true"><defs><linearGradient id="brand-gradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00bda4"/><stop offset="1" stop-color="#8165f5"/></linearGradient></defs><rect x="1" y="1" width="50" height="50" rx="15" fill="#ffffffb0" stroke="white"/><g fill="none" stroke="url(#brand-gradient)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-5q0-3 3-3h5 M32 12h5q3 0 3 3v5 M40 32v5q0 3-3 3h-5 M20 40h-5q-3 0-3-3v-5"/><path d="M26 17q2 7 9 9-7 2-9 9-2-7-9-9 7-2 9-9Z" fill="url(#brand-gradient)" stroke="none"/></g></svg><div class="brand-type"><div>SMART<span>SCAN</span></div></div></header><svg class="hero" viewBox="0 65 340 250" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="neon"><stop stop-color="#00D9BC"/><stop offset="1" stop-color="#8165F5"/></linearGradient><radialGradient id="glow"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient></defs><circle cx="170" cy="195" r="125" fill="url(#glow)"/><g fill="none" stroke="url(#neon)"><ellipse cx="170" cy="195" rx="137" ry="95" opacity=".3"/><ellipse cx="170" cy="195" rx="118" ry="110" opacity=".4" stroke-dasharray="3 8"/><path d="M170 85 Q253 82 263 164 L274 195 254 207 249 238 Q226 276 170 295 Z" fill="#DAD7FF" fill-opacity=".5" stroke-width="2"/><path d="M170 85 L210 101 239 130 263 164 227 160 199 137 170 123 210 101 199 137 186 171 170 159 227 160 211 190 254 207 227 160 274 195 M170 159 L186 171 170 201 211 190 199 137 M170 201 L202 226 254 207 249 238 202 226 219 263 170 295 170 251 202 226 170 201 M170 251 L219 263 249 238 M170 123 L186 171 M211 190 L202 226" stroke-width="1.2"/><path d="M199 164 Q218 152 238 164 Q218 176 199 164 M200 240 Q220 234 238 239" stroke-width="2"/><path d="M10 220 Q85 150 170 220 T330 220 M10 235 Q85 165 170 235 T330 235" opacity=".35"/></g><circle cx="210" cy="101" r="2.8" fill="#8165F5"/><circle cx="239" cy="130" r="2.8" fill="#00D9BC"/><circle cx="227" cy="160" r="2.8" fill="#8165F5"/><circle cx="211" cy="190" r="2.8" fill="#00D9BC"/><circle cx="202" cy="226" r="2.8" fill="#8165F5"/><circle cx="219" cy="263" r="2.8" fill="#00D9BC"/><circle cx="186" cy="171" r="2.8" fill="#8165F5"/><circle cx="254" cy="207" r="2.8" fill="#00D9BC"/><circle cx="170" cy="123" r="2.8" fill="#8165F5"/><circle cx="170" cy="201" r="2.8" fill="#00D9BC"/><circle cx="170" cy="251" r="2.8" fill="#8165F5"/><circle cx="263" cy="164" r="2.8" fill="#00D9BC"/><circle cx="249" cy="238" r="2.8" fill="#8165F5"/></svg><section><h1>סריקה חכמה במבט אחד</h1><p>מצלמים ומקבלים תוצאה משוערת תוך שניות</p></section><section class="bottom"><button type="button" id="start">התחל סריקה</button><div class="glass"><p class="note">למשתתפים שהסכימו מראש בלבד</p><p class="privacy">עיבוד מקומי • ללא שמירת תמונות</p></div></section></main><main id="scanner" hidden><header class="logo" aria-label="Smart Scan"><svg class="brand-icon" viewBox="0 0 52 52" aria-hidden="true"><defs><linearGradient id="scan-brand-gradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#00bda4"/><stop offset="1" stop-color="#8165f5"/></linearGradient></defs><rect x="1" y="1" width="50" height="50" rx="15" fill="#ffffffb0" stroke="white"/><g fill="none" stroke="url(#scan-brand-gradient)" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20v-5q0-3 3-3h5 M32 12h5q3 0 3 3v5 M40 32v5q0 3-3 3h-5 M20 40h-5q-3 0-3-3v-5"/><path d="M26 17q2 7 9 9-7 2-9 9-2-7-9-9 7-2 9-9Z" fill="url(#scan-brand-gradient)" stroke="none"/></g></svg><div class="brand-type"><div>SMART<span>SCAN</span></div></div></header><div class="scan-status" role="status" id="status">נדרשת גישה למצלמה</div><section class="viewfinder"><video id="camera" autoplay muted playsinline></video><img id="photo" hidden alt="התמונה שנבחרה"><div id="placeholder"><p>תצוגת מצלמה</p><button id="permission">אפשר גישה למצלמה</button></div><div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div></section><button id="remove-photo" hidden>✕ הסר תמונה</button><p id="system-note" role="status">טוען מודל זיהוי (TFLite)…</p><p id="hint">מקמו את התמונה במסגרת</p><section class="controls"><button class="small" id="flip" aria-label="החלף מצלמה">↻<small>החלפה</small></button><button id="capture" aria-label="צילום" disabled><span></span></button><button class="small" id="gallery" aria-label="בחר תמונה">▧<small>גלריה</small></button><input id="file" type="file" accept="image/*" hidden></section><p class="capture-caption">התחל סריקה</p><label id="test-toggle"><input type="checkbox" id="test-mode"> מצב בדיקה</label><button class="back" id="back">חזרה למסך הפתיחה</button><p class="privacy">תצוגה מקומית • ללא שמירת תמונות</p></main><dialog id="result" aria-labelledby="result-title"><span class="demo-label">זיהוי AI מקומי</span><h2 id="result-title">תוצאות הסריקה</h2><div class="result-ring"><svg viewBox="0 0 160 160" aria-hidden="true"><defs><linearGradient id="result-gradient"><stop stop-color="#00D9BC"/><stop offset="1" stop-color="#8165F5"/></linearGradient></defs><circle cx="80" cy="80" r="68" fill="none" stroke="#DAD7FF" stroke-width="10"/><circle id="meter" cx="80" cy="80" r="68" fill="none" stroke="url(#result-gradient)" stroke-width="10" stroke-linecap="round" stroke-dasharray="427.26" stroke-dashoffset="427.26"/></svg><strong id="percent">0%</strong></div><p>רמת התאמה</p><h2 id="demo-name">—</h2><p id="low" class="result-warning" hidden>רמת התאמה נמוכה — פחות מ־50%. נסו לקרב את הפנים למרכז המסגרת.</p><p class="privacy">הניתוח מתבצע במכשיר שלך באמצעות המודל המאומן.</p><section id="test-panel" hidden><strong>התפלגות הסתברויות מלאה</strong><div id="test-values"></div></section><button id="again">סריקה נוספת</button><button class="back" id="close-result">חזרה לתמונה</button></dialog>
+<script type="module">
+import { ImageClassifier, FilesetResolver } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs';
+
 const $=id=>document.getElementById(id), video=$('camera'), photo=$('photo');
 let facing='user', stream=null, active=false, seq=0, url=null;
-let aiModel=null, modelMeta=null;
+let classifier=null, modelMeta=null;
 
-// טעינת המודל וקובץ התוויות (labels.json) בעת עליית הדף
+// קנבס נסתר לחיתוך ריבוע מהמרכז (Center Square) לפני הסיווג
+const cropCanvas = document.createElement('canvas');
+const cropCtx = cropCanvas.getContext('2d');
+
 async function loadModel(){
   try{
     const res = await fetch('./labels.json');
     if(!res.ok) throw new Error('labels.json not found');
     modelMeta = await res.json();
-    
-    // ניסיון טעינה כ-LayersModel (הסטנדרט של Keras -> TFJS)
-    try {
-      aiModel = await tf.loadLayersModel('./model.json');
-    } catch (e) {
-      // גיבוי למקרה שהמודל יוצא כ-GraphModel
-      aiModel = await tf.loadGraphModel('./model.json');
-    }
+
+    const vision = await FilesetResolver.forVisionTasks(
+      'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'
+    );
+
+    classifier = await ImageClassifier.createFromOptions(vision, {
+      baseOptions: {
+        modelAssetPath: './model.tflite'
+      },
+      runningMode: 'IMAGE',
+      maxResults: modelMeta.labels.length
+    });
+
     $('system-note').textContent = 'מודל זיהוי פעיל (' + modelMeta.labels.length + ' פרצופים)';
   } catch(err) {
     console.error('Model load error:', err);
-    $('system-note').textContent = 'שגיאה בטעינת המודל — בדקו את קבצי model.json ו-labels.json';
+    $('system-note').textContent = 'שגיאה בטעינת המודל — בדקו את קובץ model.tflite';
   }
 }
 loadModel();
 
-// עיבוד התמונה: חיתוך ריבוע מרכזי ושינוי גודל ל-[160, 160] עם ערכי 0-255 כפי שהוגדר ב-labels.json
-function preprocessCenterSquare(sourceElement) {
-  return tf.tidy(() => {
-    const imgTensor = tf.browser.fromPixels(sourceElement);
-    const [height, width] = imgTensor.shape;
-    const minDim = Math.min(height, width);
-    const startY = Math.floor((height - minDim) / 2);
-    const startX = Math.floor((width - minDim) / 2);
+// חיתוך ריבוע מרכזי ושינוי גודל ל-160x160 כפי שהוגדר ב-labels.json
+function getCenterSquareCanvas(sourceElement) {
+  const w = sourceElement.videoWidth || sourceElement.naturalWidth;
+  const h = sourceElement.videoHeight || sourceElement.naturalHeight;
+  const minDim = Math.min(w, h);
+  const startX = Math.floor((w - minDim) / 2);
+  const startY = Math.floor((h - minDim) / 2);
 
-    // חיתוך ריבוע מהמרכז (Center Square)
-    const cropped = imgTensor.slice([startY, startX, 0], [minDim, minDim, 3]);
-    
-    // שינוי גודל לפי input_shape מה-JSON (למשל 160x160) והשארת float32 בטווח 0-255
-    const targetH = modelMeta?.input_shape?.[1] || 160;
-    const targetW = modelMeta?.input_shape?.[2] || 160;
-    
-    return cropped
-      .resizeBilinear([targetH, targetW])
-      .toFloat()
-      .expandDims(0);
-  });
+  const targetW = modelMeta?.input_shape?.[2] || 160;
+  const targetH = modelMeta?.input_shape?.[1] || 160;
+  cropCanvas.width = targetW;
+  cropCanvas.height = targetH;
+
+  cropCtx.drawImage(sourceElement, startX, startY, minDim, minDim, 0, 0, targetW, targetH);
+  return cropCanvas;
 }
 
 function stop(){$('permission').disabled=false;if(typeof capture==='function')$('capture').onclick=capture;seq++;stream?.getTracks().forEach(t=>t.stop());stream=null;video.srcObject=null;}
@@ -84,7 +88,7 @@ async function capture(){
     $('hint').textContent='המתינו לתצוגת המצלמה או בחרו תמונה.';
     return;
   }
-  if(!aiModel || !modelMeta){
+  if(!classifier || !modelMeta){
     $('hint').textContent='המודל עדיין נטען, אנא המתינו רגע…';
     return;
   }
@@ -95,33 +99,29 @@ async function capture(){
 
   try {
     const sourceElement = url ? photo : video;
-    const inputTensor = preprocessCenterSquare(sourceElement);
-    const predictionTensor = aiModel.predict(inputTensor);
-    const probs = Array.from(await predictionTensor.data());
-    
-    // ניקוי זיכרון GPU/WebGL
-    inputTensor.dispose();
-    predictionTensor.dispose();
+    const processedCanvas = getCenterSquareCanvas(sourceElement);
+    const result = classifier.classify(processedCanvas);
+    const categories = result?.classifications?.[0]?.categories || [];
 
-    // מציאת האינדקס עם ההסתברות הגבוהה ביותר
-    let bestIdx = 0;
-    for(let i = 1; i < probs.length; i++){
-      if(probs[i] > probs[bestIdx]) bestIdx = i;
-    }
+    if(!categories.length) throw new Error('No classification results');
 
-    const bestName = modelMeta.labels[bestIdx];
-    const score = Math.round(probs[bestIdx] * 100);
+    // מיפוי האינדקסים מהמודל לשמות ב-labels.json (במקרה שה-tflite לא כולל metadata פנימי של שמות)
+    const ranked = categories.map(cat => {
+      const idx = cat.index;
+      const label = (cat.categoryName && cat.categoryName !== '') 
+        ? cat.categoryName 
+        : (modelMeta.labels[idx] ?? `Class ${idx}`);
+      return { label, prob: cat.score };
+    }).sort((a, b) => b.prob - a.prob);
 
-    $('demo-name').textContent = bestName;
+    const best = ranked[0];
+    const score = Math.round(best.prob * 100);
+
+    $('demo-name').textContent = best.label;
     $('percent').textContent = score + '%';
     $('low').hidden = score >= 50;
     $('meter').style.strokeDashoffset = '427.26';
     $('test-panel').hidden = !$('test-mode').checked;
-
-    // הצגת כל ההתפלגות במצב בדיקה (מסודר מהגבוה לנמוך)
-    const ranked = modelMeta.labels
-      .map((label, i) => ({ label, prob: probs[i] }))
-      .sort((a, b) => b.prob - a.prob);
 
     $('test-values').replaceChildren(...ranked.map(item => {
       const row = document.createElement('div');
@@ -132,7 +132,7 @@ async function capture(){
     $('status').textContent = 'הסריקה הושלמה';
     $('result').showModal();
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      $('meter').style.strokeDashoffset = String(427.26 * (1 - probs[bestIdx]));
+      $('meter').style.strokeDashoffset = String(427.26 * (1 - best.prob));
     }));
   } catch (err) {
     console.error('Prediction error:', err);
