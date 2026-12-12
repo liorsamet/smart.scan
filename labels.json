@@ -1,0 +1,17 @@
+{
+  "labels": [
+    "ido",
+    "ilay",
+    "lior",
+    "millie",
+    "noa"
+  ],
+  "input_shape": [
+    1,
+    160,
+    160,
+    3
+  ],
+  "input": "Upright RGB photo, center square, resized to the input size; float32 pixels 0–255; normalization is inside the model",
+  "output": "Softmax probabilities, one per label, in this order"
+}
