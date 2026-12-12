@@ -29,6 +29,7 @@ button{touch-action:manipulation}#start{position:relative;z-index:2;pointer-even
 const $=id=>document.getElementById(id), video=$('camera'), photo=$('photo');
 let facing='user', stream=null, active=false, seq=0, url=null;
 let tfliteModel=null, modelMeta=null;
+const targetNames = ['lior', 'noa'];
 
 async function loadModel(){
   try{
@@ -40,7 +41,7 @@ async function loadModel(){
     tflite.setWasmPath('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-tflite@0.0.1-alpha.8/dist/');
     tfliteModel = await tflite.loadTFLiteModel('./model.tflite');
 
-    $('system-note').textContent = 'מודל זיהוי פעיל (' + modelMeta.labels.length + ' פרצופים)';
+    $('system-note').textContent = 'מודל זיהוי פעיל (' + targetNames.length + ' פרצופים)';
   } catch(err) {
     console.error('Model load error:', err);
     $('system-note').textContent = 'שגיאה בטעינת המודל: ' + (err.message || err);
@@ -96,23 +97,24 @@ async function capture(){
     inputTensor.dispose();
     outputTensor.dispose();
 
-    let bestIdx = 0;
-    for(let i = 1; i < probs.length; i++){
-      if(probs[i] > probs[bestIdx]) bestIdx = i;
-    }
+    // סינון התוצאות כך שיתייחסו רק לליאור ולנועה ונרמול מחדש ל-100%
+    const filtered = modelMeta.labels
+      .map((label, i) => ({ label, prob: probs[i] }))
+      .filter(item => targetNames.includes(item.label));
 
-    const bestName = modelMeta.labels[bestIdx];
-    const score = Math.round(probs[bestIdx] * 100);
+    const sum = filtered.reduce((acc, item) => acc + item.prob, 0) || 1;
+    const ranked = filtered
+      .map(item => ({ label: item.label, prob: item.prob / sum }))
+      .sort((a, b) => b.prob - a.prob);
 
-    $('demo-name').textContent = bestName;
+    const best = ranked[0];
+    const score = Math.round(best.prob * 100);
+
+    $('demo-name').textContent = best.label;
     $('percent').textContent = score + '%';
     $('low').hidden = score >= 50;
     $('meter').style.strokeDashoffset = '427.26';
     $('test-panel').hidden = !$('test-mode').checked;
-
-    const ranked = modelMeta.labels
-      .map((label, i) => ({ label, prob: probs[i] }))
-      .sort((a, b) => b.prob - a.prob);
 
     $('test-values').replaceChildren(...ranked.map(item => {
       const row = document.createElement('div');
@@ -123,7 +125,7 @@ async function capture(){
     $('status').textContent = 'הסריקה הושלמה';
     $('result').showModal();
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      $('meter').style.strokeDashoffset = String(427.26 * (1 - probs[bestIdx]));
+      $('meter').style.strokeDashoffset = String(427.26 * (1 - best.prob));
     }));
   } catch (err) {
     console.error('Prediction error:', err);
